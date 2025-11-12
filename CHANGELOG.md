@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refresh NuGet package due to corruption issue
 - Add .gitignore for project
 - Bump v0.1.1
+- Add screenshot and demo recording
 
 ## [0.1.0] - 2025-11-11
 Initial release of PSProfileWatcher module. This module provides utilities to monitor and detect changes to PowerShell profiles by maintaining hash signatures and backups.
