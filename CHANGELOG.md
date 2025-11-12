@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2025-11-11
+
+### Changed
+
+- Refresh NuGet package due to corruption issue
+- Add .gitignore for project
+- Bump v0.1.1
+
 ## [0.1.0] - 2025-11-11
 Initial release of PSProfileWatcher module. This module provides utilities to monitor and detect changes to PowerShell profiles by maintaining hash signatures and backups.
 
