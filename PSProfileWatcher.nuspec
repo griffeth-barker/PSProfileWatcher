@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>PSProfileWatcher</id>
+    <version>0.2.0</version>
+    <title>PSProfileWatcher</title>
+    <authors>Griffeth Barker</authors>
+    <owners>Griffeth Barker</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <projectUrl>https://github.com/griffeth-barker/PSProfileWatcher</projectUrl>
+    <description>A PowerShell module for monitoring and managing profile snapshots with integrity verification.</description>
+    <releaseNotes>Version 0.2.0 - Complete redesign with snapshot management system. See CHANGELOG.md for details.</releaseNotes>
+    <tags>powershell profile snapshot monitoring security integrity</tags>
+    <licenseUrl>https://github.com/griffeth-barker/PSProfileWatcher/blob/main/LICENSE</licenseUrl>
+  </metadata>
+  <files>
+    <file src="PSProfileWatcher/**" target="PSProfileWatcher" />
+    <file src="LICENSE" target="" />
+    <file src="README.md" target="" />
+  </files>
+</package>

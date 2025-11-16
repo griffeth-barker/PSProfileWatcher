@@ -1,18 +1,18 @@
-function Remove-PSProfileCheck {
+function Unregister-PSProfileSnapshotTest {
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
     param()
     <#
     .SYNOPSIS
-        Removes the Test-PSProfileHash call from the current user's profile.
+        Unregisters the PSProfileWatcher snapshot test from the current user's profile.
     .DESCRIPTION
         Removes the Test-PSProfileHash function call that was added to the beginning 
-        of the current user's PowerShell profile by Add-PSProfileCheck.
+        of the current user's PowerShell profile by Register-PSProfileSnapshotTest.
     .INPUTS
         None
     .OUTPUTS
         None
     .EXAMPLE
-        Remove-PSProfileCheck
+        Unregister-PSProfileSnapshotTest
 
         Removes the Test-PSProfileHash call from the user's profile.
     .NOTES
@@ -21,7 +21,7 @@ function Remove-PSProfileCheck {
     
     # Block components to remove from the profile: import statement and the check call
     $importLinePattern = 'Import-Module\s+PSProfileWatcher(?:\s+-ErrorAction\s+\w+)?'
-    $callLinePattern = 'Test-PSProfileHash'
+    $callLinePattern = 'Test-PSProfileSnapshot'
     
     try {
         # Read the current profile content
@@ -32,9 +32,9 @@ function Remove-PSProfileCheck {
         throw $_.Exception.Message
     }
 
-    # Check if the check exists in the profile
+    # Check if the test exists in the profile
     if ($profileContent -notmatch $callLinePattern -and $profileContent -notmatch $importLinePattern) {
-        Write-Host "⚠️  Profile check does not exist in profile." -ForegroundColor Yellow
+        Write-Host "⚠️ Profile snapshot test does not exist in profile." -ForegroundColor Yellow
         return
     }
 
@@ -47,10 +47,10 @@ function Remove-PSProfileCheck {
     $newProfileContent = $newProfileContent.TrimStart("`r", "`n")
 
     $actionTarget = "$profile"
-    if ($PSCmdlet.ShouldProcess($actionTarget, 'Remove PSProfileWatcher check')) {
+    if ($PSCmdlet.ShouldProcess($actionTarget, 'Unregister PSProfileWatcher snapshot test')) {
         try {
             $newProfileContent | Out-File -FilePath $profile -Encoding UTF8 -Force -ErrorAction Stop
-            Write-Host "✅ Profile check removed successfully from '$profile'." -ForegroundColor Green
+            Write-Host "✅ Profile snapshot test unregistered successfully from '$profile'." -ForegroundColor Green
         }
         catch {
             Write-Error "❌ Could not write to profile file."

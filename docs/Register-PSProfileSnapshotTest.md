@@ -5,45 +5,28 @@ online version:
 schema: 2.0.0
 ---
 
-# Remove-PSProfileCheck
+# Register-PSProfileSnapshotTest
 
 ## SYNOPSIS
-{{ Fill in the Synopsis }}
+Registers the PSProfileWatcher snapshot test for the current user's profile.
 
 ## SYNTAX
 
 ```
-Remove-PSProfileCheck [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Register-PSProfileSnapshotTest [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-{{ Fill in the Description }}
+Registers the PSProfileWatcher snapshot test for the current user's profile.
 
 ## EXAMPLES
 
-### Example 1
-```powershell
-PS C:\> {{ Add example code here }}
+### EXAMPLE 1
 ```
-
-{{ Add example description here }}
+Register-PSProfileSnapshotTest
+```
 
 ## PARAMETERS
-
-### -Confirm
-Prompts you for confirmation before running the cmdlet.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: cf
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
 
 ### -WhatIf
 Shows what would happen if the cmdlet runs.
@@ -53,6 +36,21 @@ The cmdlet is not run.
 Type: SwitchParameter
 Parameter Sets: (All)
 Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Confirm
+Prompts you for confirmation before running the cmdlet.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
 
 Required: False
 Position: Named
@@ -84,7 +82,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### None
 ## OUTPUTS
 
-### System.Object
+### None
 ## NOTES
+This function adds Test-PSProfileHash to the beginning of your profile
+to automatically check for profile modifications on each load.
 
 ## RELATED LINKS
