@@ -5,26 +5,29 @@ online version:
 schema: 2.0.0
 ---
 
-# Add-PSProfileCheck
+# Clear-PSProfileSnapshotOrphans
 
 ## SYNOPSIS
-Registers the PSProfileWatcher check for the current user's profile.
+Removes orphaned snapshot files that lack their corresponding backup file.
 
 ## SYNTAX
 
 ```
-Add-PSProfileCheck [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Clear-PSProfileSnapshotOrphans [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Registers the PSProfileWatcher check for the current user's profile.
+Cleans up hash and metadata files that no longer have an associated backup file.
+This can happen if backup files are manually deleted or due to incomplete removal operations.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Register-PSProfileCheck
+Clear-PSProfileSnapshotOrphans
 ```
+
+Removes all orphaned snapshot files.
 
 ## PARAMETERS
 
@@ -84,6 +87,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### None
 ## NOTES
-None
+This is a maintenance function and should be run periodically if manual deletions occur.
 
 ## RELATED LINKS
